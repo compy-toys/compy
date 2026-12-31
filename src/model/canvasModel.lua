@@ -28,12 +28,12 @@ function CanvasModel.new(cfg)
     h = cfg.view.debugheight * cfg.view.fh
   else
     w = cfg.view.w
-    -- h = ViewUtils.get_drawable_height(cfg.view)
     h = cfg.view.h
   end
   local canvas = gfx.newCanvas(w, h)
   local custom_height = cfg.view.fh * cfg.view.lh
-  local term = Terminal(w, h, cfg.view.font,
+  local terminal_height = cfg.view.sizedebug and h or ViewUtils.get_drawable_height(cfg.view)
+  local term = Terminal(w, terminal_height, cfg.view.font,
     nil, custom_height)
 
   local color = cfg.view.colors.terminal
